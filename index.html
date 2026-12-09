@@ -2,79 +2,2002 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>dhanytv — Nonton TV Live Indonesia di Browser</title>
-  <meta name="description" content="Nonton 1100+ channel TV live Indonesia & internasional langsung di browser. Playlist dhanytv, EPG lengkap, tanpa install aplikasi." />
-  <meta name="theme-color" content="#0e1013" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="public/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="dhanytv" />
-  <meta property="og:title" content="dhanytv Web — Nonton TV Live di Browser" />
-  <meta property="og:description" content="1000+ channel TV live + EPG, langsung dari playlist dhanytv. Tanpa aplikasi." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="public/favicon-64.png" />
-  <link rel="stylesheet" href="src/styles.css?v=20261125v" />
-  <!-- HLS playback (hls.js) -->
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-  <!-- DASH + DRM (Shaka Player) -->
-  <script src="https://cdn.jsdelivr.net/npm/shaka-player@4.11.2/dist/shaka-player.compiled.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Keluarga Indonesia — Mekah, Madinah &amp; Saluran Nasional</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #273549;
+      --bg-card-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-gold: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-blue: #3b82f6;
+      --btn-bg: #334155;
+      --btn-text: #ffffff;
+    }
+
+    body.light-mode {
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #e2e8f0;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent-gold: #b45309;
+      --accent-emerald: #047857;
+      --accent-blue: #1d4ed8;
+      --btn-bg: #e2e8f0;
+      --btn-text: #0f172a;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* 3-level elderly-friendly text scaling */
+    body.text-scale-1 { font-size: 16px; }
+    body.text-scale-2 { font-size: 19px; }
+    body.text-scale-3 { font-size: 22px; }
+
+    .panel-surface {
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-color);
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+    }
+
+    .card-surface:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .control-btn {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      min-height: 54px;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .control-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .control-btn:active {
+      transform: scale(0.97);
+    }
+
+    .channel-active {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Custom readable scrollbar */
+    .nice-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
+    .nice-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nice-scroll::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 999px;
+    }
+  </style>
 </head>
-<body>
-  <header class="app-header">
-    <a class="brand" href="#/" role="button">
-      <span class="dot"><img src="public/favicon-64.png" alt="" width="22" height="22" style="border-radius:6px"></span>
-      <span>dhanytv<br><small>Nonton TV Live</small></span>
-    </a>
-    <nav class="nav">
-      <a class="nav-link active" data-nav="" href="#/">Beranda</a>
-      <a class="nav-link" data-nav="guide" href="#/guide">Panduan</a>
-      <a class="nav-link" data-nav="favorit" href="#/favorit">Favorit</a>
-    </nav>
-    <div class="search-wrap">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" class="search-input" type="search" placeholder="Cari channel…" autocomplete="off" />
-    </div>
-    <button id="install" class="install-btn" hidden title="Install aplikasi">⤓ Install</button>
-    <select id="mode" class="icon-btn" style="width:auto;padding:0 10px;font-size:.82rem;" title="Mode playlist">
-      <option value="ott">OTT</option>
-      <option value="full">Lengkap</option>
-    </select>
-    <button id="settings" class="icon-btn" title="Pengaturan proxy" aria-label="Pengaturan">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
-    <button id="theme" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-  </header>
+<body class="text-scale-2 min-h-screen flex flex-col">
 
-  <div id="app"></div>
+  <!-- Header Sederhana & Ramah Orang Tua -->
+  <header class="panel-surface border-x-0 border-t-0 px-4 py-3 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl font-extrabold shadow">
+          📺
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">
+            TV Keluarga Indonesia
+          </h1>
+          <p class="text-sm opacity-80 font-medium" id="live-clock">Memuat waktu...</p>
+        </div>
+      </div>
 
-  <!-- Modal pengaturan stream proxy (Fase 2) -->
-  <div id="modal-backdrop" class="modal-backdrop" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <h2 id="modal-title">⚙ Pengaturan</h2>
-      <label for="proxy-url">Stream Proxy URL <span style="color:var(--text-muted);font-weight:400">(opsional)</span></label>
-      <input id="proxy-url" class="search-input" style="padding-left:14px;margin:6px 0 8px" type="url" placeholder="https://nama-worker.workers.dev" />
-      <p id="proxy-err" class="hint" style="color:#f87171;margin:0 0 8px;display:none"></p>
-      <p class="modal-help">Dibutuhkan untuk channel <b>Lengkap/DRM</b> &amp; channel berheader (Referer/User-Agent) atau yang kena CORS. Deploy <code>web/proxy/worker.js</code> ke Cloudflare Workers, lalu tempel URL-nya di sini. Channel HLS biasa tidak butuh ini.</p>
-      <div class="modal-actions">
-        <button id="proxy-clear" class="fav-btn" style="margin:0">Hapus</button>
-        <div style="flex:1"></div>
-        <button id="modal-cancel" class="fav-btn" style="margin:0">Tutup</button>
-        <button id="proxy-save" class="fav-btn on" style="margin:0">Simpan</button>
+      <!-- Pengaturan Kenyamanan Mata & Teks -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-text-size" type="button" class="control-btn px-4 py-2 text-base flex items-center gap-2" aria-label="Ubah ukuran tulisan">
+          <span>🔠</span>
+          <span id="label-text-size">Teks: Besar</span>
+        </button>
+        <button id="btn-theme" type="button" class="control-btn px-4 py-2 text-base flex items-center gap-2" aria-label="Ubah tema terang atau gelap">
+          <span id="icon-theme">☀️</span>
+          <span id="label-theme">Mode Terang</span>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <footer class="app-footer">
-    <p>dhanytv Web hanya memutar tautan stream publik dari playlist
-      <a href="https://github.com/dhasap/dhanytv" target="_blank" rel="noopener">dhasap/dhanytv</a>
-      dan <strong>tidak meng-host konten apa pun</strong>.
-      Lihat <a href="https://github.com/dhasap/dhanytv/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">DISCLAIMER</a>.</p>
-    <p style="margin-top:6px;opacity:.8">1000+ channel live · HLS &amp; DASH/DRM · EPG XMLTV · bisa di-install (PWA).</p>
-  </footer>
+  <!-- Widget Waktu Sholat & Penanggalan Islam (Ramah Orang Tua) -->
+  <section class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-3" aria-label="Waktu Sholat dan Penanggalan Islam">
+    <div class="panel-surface rounded-2xl p-3.5 sm:p-4 shadow-lg flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+            <span>🕌</span>
+            <span id="hijri-date">Memuat kalender Hijriah...</span>
+          </span>
+          <span id="next-prayer-pill" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 font-extrabold text-sm sm:text-base">
+            ⏳ Menghitung waktu sholat...
+          </span>
+        </div>
 
-  <script type="module" src="src/main.js?v=20261130c"></script>
+        <div class="flex items-center gap-2">
+          <label for="prayer-city" class="text-sm font-bold opacity-80">Kota:</label>
+          <select id="prayer-city" class="px-3 py-2 rounded-xl card-surface text-sm sm:text-base font-bold focus:outline-none focus:border-amber-500 cursor-pointer">
+            <option value="Sambas">Sambas</option>
+            <option value="Pontianak">Pontianak</option>
+            <option value="Jakarta">Jakarta</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Surabaya">Surabaya</option>
+            <option value="Yogyakarta">Yogyakarta</option>
+            <option value="Semarang">Semarang</option>
+            <option value="Medan">Medan</option>
+            <option value="Palembang">Palembang</option>
+            <option value="Makassar">Makassar</option>
+            <option value="Balikpapan">Balikpapan</option>
+            <option value="Banda Aceh">Banda Aceh</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="prayer-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <div class="card-surface rounded-xl p-2.5 text-center"><div class="text-xs opacity-75 font-bold">Imsak</div><div class="font-extrabold text-base sm:text-lg" id="pt-Imsak">--:--</div></div>
+        <div class="card-surface rounded-xl p-2.5 text-center" data-prayer="Fajr"><div class="text-xs opacity-75 font-bold">Subuh</div><div class="font-extrabold text-base sm:text-lg" id="pt-Fajr">--:--</div></div>
+        <div class="card-surface rounded-xl p-2.5 text-center" data-prayer="Dhuhr"><div class="text-xs opacity-75 font-bold">Dzuhur</div><div class="font-extrabold text-base sm:text-lg" id="pt-Dhuhr">--:--</div></div>
+        <div class="card-surface rounded-xl p-2.5 text-center" data-prayer="Asr"><div class="text-xs opacity-75 font-bold">Ashar</div><div class="font-extrabold text-base sm:text-lg" id="pt-Asr">--:--</div></div>
+        <div class="card-surface rounded-xl p-2.5 text-center" data-prayer="Maghrib"><div class="text-xs opacity-75 font-bold">Maghrib</div><div class="font-extrabold text-base sm:text-lg" id="pt-Maghrib">--:--</div></div>
+        <div class="card-surface rounded-xl p-2.5 text-center" data-prayer="Isha"><div class="text-xs opacity-75 font-bold">Isya</div><div class="font-extrabold text-base sm:text-lg" id="pt-Isha">--:--</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Kolom Kiri: Pemutar TV Besar + Remote Kontrol -->
+    <section class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24">
+      <!-- Info Saluran Sedang Diputar -->
+      <div class="panel-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="now-num" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xl sm:text-2xl shrink-0">
+            01
+          </span>
+          <div class="min-w-0">
+            <h2 id="now-title" class="text-xl sm:text-2xl font-extrabold truncate">
+              TV Mekah (Masjidil Haram)
+            </h2>
+            <p id="now-sub" class="text-sm sm:text-base opacity-80 truncate">
+              Al Quran Al Kareem TV • Siaran Langsung Mekah
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a id="btn-header-yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-1.5 rounded-full text-sm font-extrabold bg-red-600 hover:bg-red-500 text-white border border-red-400 transition">
+            ▶ YouTube Live ↗
+          </a>
+          <div id="status-badge" class="px-3.5 py-1.5 rounded-full text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">
+            ● Menghubungkan...
+          </div>
+        </div>
+      </div>
+
+      <!-- Layar TV 16:9 -->
+      <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border-4 border-slate-700 shadow-2xl" id="player-container">
+        <video id="tv-video" class="w-full h-full object-contain bg-black" playsinline controls allowfullscreen></video>
+        <iframe id="tv-youtube" class="hidden w-full h-full border-0 bg-black" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Siaran Langsung YouTube"></iframe>
+        <div id="yt-direct-overlay" class="hidden absolute inset-0 bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 text-center z-20 gap-4">
+          <div class="text-5xl">📺</div>
+          <h3 id="yt-direct-title" class="text-xl sm:text-2xl font-extrabold">Siaran Resmi YouTube Live</h3>
+          <p class="text-base sm:text-lg text-slate-300 max-w-md">
+            Untuk menonton siaran langsung resmi tanpa gangguan, tekan tombol di bawah untuk membukanya di YouTube.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mt-1">
+            <a id="btn-yt-open" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-lg sm:text-xl shadow-xl border-2 border-white/40 cursor-pointer transition inline-flex items-center gap-2">
+              <span>▶</span>
+              <span>Buka YouTube Live</span>
+            </a>
+            <button id="btn-yt-try-hls" type="button" class="px-5 py-4 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-base cursor-pointer border border-white/20">
+              Coba Pemutar Biasa
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Cepat Layar Penuh di Pojok Kanan Atas Layar -->
+        <button id="btn-fs-corner" type="button" title="Layar Penuh" aria-label="Buka Layar Penuh" class="absolute top-3 right-3 z-10 px-3.5 py-2 rounded-xl bg-black/75 hover:bg-amber-500 hover:text-slate-950 text-white font-bold text-sm sm:text-base border-2 border-white/40 cursor-pointer transition flex items-center gap-1.5">
+          <span>⛶</span>
+          <span>Layar Penuh</span>
+        </button>
+
+        <!-- Kontrol Mengambang Saat Mode Layar Penuh (Label Nomor+Nama + Tombol Kecil Ganti Saluran) -->
+        <div id="fs-toolbar" class="hidden absolute top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 border border-white/25 text-white shadow-lg backdrop-blur-sm">
+            <span id="fs-now-num" class="px-2 py-0.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm">01</span>
+            <span id="fs-now-name" class="font-bold text-sm sm:text-base max-w-[50vw] truncate">TV Mekah (Masjidil Haram)</span>
+          </div>
+          <div class="pointer-events-auto flex items-center gap-1.5">
+            <button id="btn-fs-prev" type="button" title="Saluran Sebelumnya" aria-label="Saluran Sebelumnya" class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-white/30 cursor-pointer transition">
+              ◀ Ganti
+            </button>
+            <button id="btn-fs-next" type="button" title="Saluran Berikutnya" aria-label="Saluran Berikutnya" class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-white/30 cursor-pointer transition">
+              Ganti ▶
+            </button>
+            <button id="btn-exit-fs" type="button" title="Tutup Layar Penuh (F)" aria-label="Tutup Layar Penuh" class="px-3 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs sm:text-sm border border-white/40 cursor-pointer transition">
+              ✕ Tutup Layar Penuh
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Besar Nyalakan Suara (Jika Autoplay Muted) -->
+        <div id="unmute-overlay" class="hidden absolute inset-0 bg-black/55 flex flex-col items-center justify-center p-6 text-center z-10">
+          <button id="btn-unmute-overlay" type="button" class="px-8 py-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xl sm:text-2xl shadow-2xl border-4 border-white cursor-pointer transition">
+            🔊 Ketuk di Sini untuk Suara
+          </button>
+        </div>
+
+        <!-- Overlay Pesan Ramah Jika Offline / Gagal -->
+        <div id="error-overlay" class="hidden absolute inset-0 bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 text-center z-20 gap-4">
+          <div class="text-5xl">📡</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold">Siaran Sedang Tidak Aktif</h3>
+          <p id="error-desc" class="text-base sm:text-lg text-slate-300 max-w-md">
+            Saluran ini sedang tidak mengudara atau jaringan internet sedang melambat.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mt-2">
+            <button id="btn-retry" type="button" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-lg cursor-pointer">
+              🔄 Coba Lagi
+            </button>
+            <a id="btn-error-yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="hidden px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-lg cursor-pointer inline-flex items-center gap-2">
+              ▶ Buka YouTube Live
+            </a>
+            <button id="btn-error-next" type="button" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg cursor-pointer">
+              Saluran Berikutnya ▶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remote Kontrol Besar -->
+      <div class="panel-surface rounded-2xl p-4 shadow-lg flex flex-col gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button id="btn-prev" type="button" class="control-btn px-4 py-3 text-base sm:text-lg flex items-center justify-center gap-2 bg-blue-600 text-white hover:bg-blue-500">
+            <span>◀</span>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button id="btn-playpause" type="button" class="control-btn px-4 py-3 text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-600 text-white hover:bg-emerald-500">
+            <span id="icon-playpause">⏸</span>
+            <span id="label-playpause">Jeda</span>
+          </button>
+
+          <button id="btn-next" type="button" class="control-btn col-span-2 sm:col-span-1 px-4 py-3 text-base sm:text-lg flex items-center justify-center gap-2 bg-blue-600 text-white hover:bg-blue-500">
+            <span>Berikutnya</span>
+            <span>▶</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <button id="btn-mute" type="button" class="control-btn px-3 py-3 text-base flex items-center justify-center gap-2">
+            <span id="icon-mute">🔊</span>
+            <span id="label-mute">Suara</span>
+          </button>
+
+          <button id="btn-vol-down" type="button" class="control-btn px-3 py-3 text-base flex items-center justify-center gap-1">
+            <span>🔉</span>
+            <span>Kecilkan</span>
+          </button>
+
+          <button id="btn-vol-up" type="button" class="control-btn px-3 py-3 text-base flex items-center justify-center gap-1">
+            <span>🔊</span>
+            <span id="label-vol">100%</span>
+          </button>
+
+          <button id="btn-fav-current" type="button" class="control-btn px-3 py-3 text-base flex items-center justify-center gap-2">
+            <span id="icon-fav-current">🤍</span>
+            <span>Favorit</span>
+          </button>
+
+          <button id="btn-fullscreen" type="button" class="control-btn col-span-2 sm:col-span-1 px-3 py-3 text-base flex items-center justify-center gap-2 bg-amber-500 text-slate-950 hover:bg-amber-400">
+            <span>⛶</span>
+            <span>Layar Penuh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tombol Cepat Mekah & Madinah -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="quick-mekah" type="button" class="p-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 font-extrabold text-left shadow-lg hover:brightness-105 active:scale-[0.99] transition flex items-center gap-3 cursor-pointer border-2 border-amber-300">
+          <span class="text-3xl sm:text-4xl">🕋</span>
+          <div>
+            <div class="text-lg sm:text-xl leading-tight">TV Mekah</div>
+            <div class="text-sm font-semibold opacity-90">Masjidil Haram • Langsung</div>
+          </div>
+        </button>
+
+        <button id="quick-madinah" type="button" class="p-4 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-600 text-white font-extrabold text-left shadow-lg hover:brightness-105 active:scale-[0.99] transition flex items-center gap-3 cursor-pointer border-2 border-emerald-400">
+          <span class="text-3xl sm:text-4xl">🕌</span>
+          <div>
+            <div class="text-lg sm:text-xl leading-tight">TV Madinah</div>
+            <div class="text-sm font-semibold opacity-90">Masjid Nabawi • Langsung</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Kolom Kanan: Daftar Saluran Mudah Dipilih -->
+    <section class="lg:col-span-5 panel-surface rounded-2xl p-4 shadow-lg flex flex-col gap-4">
+      <!-- Pencarian Besar -->
+      <div class="flex gap-2">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="🔍 Cari nama TV (misal: TVRI, Mekah, Rodja)..."
+          class="w-full px-4 py-3.5 rounded-xl card-surface text-base sm:text-lg font-semibold focus:outline-none focus:border-amber-500"
+          aria-label="Cari saluran TV"
+        />
+        <button id="btn-clear-search" type="button" class="control-btn px-4 shrink-0 text-lg hidden" aria-label="Hapus pencarian">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Kategori Besar -->
+      <div class="flex flex-wrap gap-2" id="category-tabs" role="tablist" aria-label="Kategori Saluran TV">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <!-- Info Jumlah Saluran -->
+      <div class="flex items-center justify-between text-sm font-semibold opacity-80 px-1">
+        <span id="channel-count">Menampilkan 88 saluran aktif</span>
+        <span>Ketuk untuk menonton</span>
+      </div>
+
+      <!-- Daftar Saluran -->
+      <div id="channel-list" class="flex flex-col gap-2.5 max-h-[60vh] lg:max-h-[68vh] overflow-y-auto nice-scroll pr-1">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 88 Saluran TV Terverifikasi (HTTPS + CORS + Segmen Aktif) dari iptv-org/iptv
+    const CHANNELS = [
+  {
+    "num": "01",
+    "name": "TV Mekah (Masjidil Haram)",
+    "sub": "Al Quran Al Kareem TV • Siaran Langsung Mekah",
+    "cat": "haramain",
+    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+    "fallbackUrl": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8"
+  },
+  {
+    "num": "02",
+    "name": "TV Madinah (Masjid Nabawi)",
+    "sub": "Al Sunnah Al Nabawiyah TV • Siaran Langsung Madinah",
+    "cat": "haramain",
+    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8"
+  },
+  {
+    "num": "03",
+    "name": "Makkah TV",
+    "sub": "Siaran Religi Mekah (Alternatif)",
+    "cat": "haramain",
+    "url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8"
+  },
+  {
+    "num": "04",
+    "name": "TVRI Nasional",
+    "sub": "TV Publik Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8"
+  },
+  {
+    "num": "05",
+    "name": "RCTI",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/6.m3u8"
+  },
+  {
+    "num": "06",
+    "name": "MNCTV",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/9.m3u8"
+  },
+  {
+    "num": "07",
+    "name": "GTV",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/10.m3u8"
+  },
+  {
+    "num": "08",
+    "name": "iNews",
+    "sub": "YouTube Live 24 Jam • Official iNews",
+    "cat": "nasional",
+    "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8",
+    "youtubeWatchUrl": "https://www.youtube.com/watch?v=B_4O3Bsfq5Y",
+    "youtubeId": "B_4O3Bsfq5Y"
+  },
+  {
+    "num": "09",
+    "name": "SCTV",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/871.m3u8"
+  },
+  {
+    "num": "10",
+    "name": "Indosiar",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/1053.m3u8"
+  },
+  {
+    "num": "11",
+    "name": "Trans TV",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8"
+  },
+  {
+    "num": "12",
+    "name": "Trans7",
+    "sub": "TV Nasional Populer Indonesia",
+    "cat": "nasional",
+    "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8"
+  },
+  {
+    "num": "13",
+    "name": "ANTV",
+    "sub": "YouTube Live • ANTV Klik Official",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/8.m3u8",
+    "youtubeWatchUrl": "https://www.youtube.com/watch?v=Na1PWpDca_A",
+    "youtubeId": "Na1PWpDca_A"
+  },
+  {
+    "num": "14",
+    "name": "Metro TV",
+    "sub": "YouTube Live 24 Jam • METRO TV",
+    "cat": "nasional",
+    "url": "https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8",
+    "youtubeWatchUrl": "https://www.youtube.com/watch?v=tiIOHgDI3Ow",
+    "youtubeId": "tiIOHgDI3Ow"
+  },
+  {
+    "num": "15",
+    "name": "tvOne HD",
+    "sub": "TV Nasional & Berita Indonesia",
+    "cat": "nasional",
+    "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8"
+  },
+  {
+    "num": "16",
+    "name": "Kompas TV",
+    "sub": "TV Berita & Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8"
+  },
+  {
+    "num": "17",
+    "name": "CNN Indonesia",
+    "sub": "TV Berita Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8"
+  },
+  {
+    "num": "18",
+    "name": "CNBC Indonesia",
+    "sub": "TV Berita Ekonomi & Bisnis",
+    "cat": "nasional",
+    "url": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8"
+  },
+  {
+    "num": "19",
+    "name": "Rajawali TV (RTV)",
+    "sub": "TV Nasional & Keluarga Indonesia",
+    "cat": "nasional",
+    "url": "https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8"
+  },
+  {
+    "num": "20",
+    "name": "Nusantara TV",
+    "sub": "TV Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h37/index.m3u8?app_type=web&userid=lite&chname=Nusantara_TV_NTV-"
+  },
+  {
+    "num": "21",
+    "name": "BTV",
+    "sub": "TV Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8"
+  },
+  {
+    "num": "22",
+    "name": "MDTV (NET)",
+    "sub": "TV Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h223/index.m3u8"
+  },
+  {
+    "num": "23",
+    "name": "Moji",
+    "sub": "TV Nasional & Olahraga/Hiburan",
+    "cat": "nasional",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8"
+  },
+  {
+    "num": "24",
+    "name": "Garuda TV",
+    "sub": "TV Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://hgmtv.com:19360/garudatvlivestreaming/garudatvlivestreaming.m3u8"
+  },
+  {
+    "num": "25",
+    "name": "BN Channel",
+    "sub": "TV Nasional & Berita Indonesia",
+    "cat": "nasional",
+    "url": "https://flv.intechmedia.net/live/ch112.m3u8"
+  },
+  {
+    "num": "26",
+    "name": "Magna Channel",
+    "sub": "TV Nasional Indonesia (Jam Tayang Tertentu)",
+    "cat": "nasional",
+    "url": "https://edge.medcom.id/live-edge/smil:magna.smil/playlist.m3u8"
+  },
+  {
+    "num": "27",
+    "name": "Indonesiana.TV",
+    "sub": "TV Kebudayaan Nasional",
+    "cat": "nasional",
+    "url": "https://tvstreamcast.com/indonesiana.m3u8"
+  },
+  {
+    "num": "28",
+    "name": "VTV",
+    "sub": "TV Nasional & Keluarga",
+    "cat": "nasional",
+    "url": "https://flv.intechmedia.net/live/ch107.m3u8"
+  },
+  {
+    "num": "29",
+    "name": "The Indonesia Channel",
+    "sub": "TV Budaya & Edukasi Indonesia",
+    "cat": "nasional",
+    "url": "https://restreamer.indonusa.id:8443/d5f4ad43-1b5a-4b0f-8bef-5b37224ed221.m3u8"
+  },
+  {
+    "num": "30",
+    "name": "TVRI World",
+    "sub": "TVRI Siaran Internasional",
+    "cat": "nasional",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
+  },
+  {
+    "name": "Berita Satu",
+    "sub": "TV Berita Nasional Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/5474.m3u8",
+    "num": "31"
+  },
+  {
+    "name": "MNC Entertainment",
+    "sub": "Hiburan & Keluarga Indonesia",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/725.m3u8",
+    "num": "32"
+  },
+  {
+    "name": "Elshinta TV",
+    "sub": "TV Berita & Info Jakarta",
+    "cat": "nasional",
+    "url": "https://astatv.karaa.web.id/api/s/i10104.m3u8",
+    "num": "33"
+  },
+  {
+    "name": "UEFA Champions League",
+    "sub": "Sepak Bola Liga Champions Eropa",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/7000.m3u8",
+    "num": "34"
+  },
+  {
+    "name": "beIN Sports ENG 1",
+    "sub": "Liga Top Eropa & Olahraga",
+    "cat": "bola",
+    "url": "https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8",
+    "num": "35"
+  },
+  {
+    "name": "beIN Sports XTRA",
+    "sub": "Sepak Bola & Liga Eropa",
+    "cat": "bola",
+    "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+    "num": "36"
+  },
+  {
+    "name": "beIN Sports XTRA CH1",
+    "sub": "Sepak Bola & Liga Eropa",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/92.m3u8",
+    "num": "37"
+  },
+  {
+    "name": "beIN Sports XTRA CH2",
+    "sub": "Sepak Bola & Liga Eropa",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/5399.m3u8",
+    "num": "38"
+  },
+  {
+    "name": "beIN Sports XTRA CH3",
+    "sub": "Sepak Bola & Liga Eropa",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/5428.m3u8",
+    "num": "39"
+  },
+  {
+    "name": "Arena Sports 1",
+    "sub": "Siaran Sepak Bola Eropa",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/216.m3u8",
+    "num": "40"
+  },
+  {
+    "name": "FOX Sports",
+    "sub": "Olahraga Internasional",
+    "cat": "bola",
+    "url": "https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8",
+    "num": "41"
+  },
+  {
+    "name": "DAZN Ringside",
+    "sub": "Olahraga & Tinju Dunia",
+    "cat": "bola",
+    "url": "https://astatv.karaa.web.id/api/s/5396.m3u8",
+    "num": "42"
+  },
+  {
+    "name": "TV1 (RTM Malaysia)",
+    "sub": "TV Nasional Malaysia • RTM",
+    "cat": "malaysia",
+    "url": "https://astatv.karaa.web.id/api/s/104.m3u8",
+    "num": "43"
+  },
+  {
+    "name": "TV2 (RTM Malaysia)",
+    "sub": "TV Nasional Malaysia • RTM",
+    "cat": "malaysia",
+    "url": "https://astatv.karaa.web.id/api/s/105.m3u8",
+    "num": "44"
+  },
+  {
+    "name": "Astro Awani",
+    "sub": "TV Berita Malaysia",
+    "cat": "malaysia",
+    "url": "https://astatv.karaa.web.id/api/s/100.m3u8",
+    "num": "45"
+  },
+  {
+    "name": "Selangor TV",
+    "sub": "TV Daerah Selangor Malaysia",
+    "cat": "malaysia",
+    "url": "https://dedm91s0p00ib.cloudfront.net/smil:selangor/index.m3u8",
+    "num": "46"
+  },
+  {
+    "num": "47",
+    "name": "Ahsan TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://5bf7b725107e5.streamlock.net/ahsantv/ahsantv/playlist.m3u8"
+  },
+  {
+    "num": "48",
+    "name": "Al-Iman TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://tv.aliman.id/aliman/live.m3u8"
+  },
+  {
+    "num": "49",
+    "name": "Alwafa Tarim TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://ammedia.siar.us/ammedia/live/playlist.m3u8"
+  },
+  {
+    "num": "50",
+    "name": "Ashiil TV",
+    "sub": "Siaran Religi & Dakwah (Jam Tayang Tertentu)",
+    "cat": "religi",
+    "url": "https://5bf7b725107e5.streamlock.net/ashiiltv/ashiiltv/playlist.m3u8"
+  },
+  {
+    "num": "51",
+    "name": "DAAI TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8"
+  },
+  {
+    "num": "52",
+    "name": "DMI TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://tvstreamcast.com/tawaftv.m3u8"
+  },
+  {
+    "num": "53",
+    "name": "I Am Channel",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://61146e7ab7a66.streamlock.net:8089/tes/1/chunklist.m3u8"
+  },
+  {
+    "num": "54",
+    "name": "MQTV",
+    "sub": "Siaran Religi & Dakwah (Jam Tayang Tertentu)",
+    "cat": "religi",
+    "url": "https://5bf7b725107e5.streamlock.net/mqtv/mqtv/playlist.m3u8"
+  },
+  {
+    "num": "55",
+    "name": "Rodja TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://rodjatv.com/rodjatv/live.m3u8"
+  },
+  {
+    "num": "56",
+    "name": "Salam TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://live.salamtelevisi.com/hls/0/stream.m3u8"
+  },
+  {
+    "num": "57",
+    "name": "Sangaji TV",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://cdn.adyadigitalteknologi.com:8090/vod/relay.m3u8"
+  },
+  {
+    "num": "58",
+    "name": "Surau TV",
+    "sub": "Siaran Religi & Dakwah (Jam Tayang Tertentu)",
+    "cat": "religi",
+    "url": "https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8"
+  },
+  {
+    "num": "59",
+    "name": "TV9 Nusantara",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8"
+  },
+  {
+    "num": "60",
+    "name": "U Channel",
+    "sub": "Siaran Religi & Dakwah",
+    "cat": "religi",
+    "url": "https://srs.u-channel.tv/live/uchannel-tv.m3u8"
+  },
+  {
+    "name": "Madani TV",
+    "sub": "Siaran Religi & Dakwah Islam",
+    "cat": "religi",
+    "url": "https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8",
+    "num": "61"
+  },
+  {
+    "num": "62",
+    "name": "TVRI Aceh",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Aceh/hls/Aceh.m3u8"
+  },
+  {
+    "num": "63",
+    "name": "TVRI Bali",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8"
+  },
+  {
+    "num": "64",
+    "name": "TVRI Bangka Belitung",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Babel/hls/Babel.m3u8"
+  },
+  {
+    "num": "65",
+    "name": "TVRI Bengkulu",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Bengkulu/hls/Bengkulu.m3u8"
+  },
+  {
+    "num": "66",
+    "name": "TVRI Gorontalo",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Gorontalo/hls/Gorontalo.m3u8"
+  },
+  {
+    "num": "67",
+    "name": "TVRI Jakarta",
+    "sub": "TVRI Stasiun Daerah (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8"
+  },
+  {
+    "num": "68",
+    "name": "TVRI Jambi",
+    "sub": "TVRI Stasiun Daerah (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jambi/hls/Jambi.m3u8"
+  },
+  {
+    "num": "69",
+    "name": "TVRI Jawa Barat",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8"
+  },
+  {
+    "num": "70",
+    "name": "TVRI Jawa Tengah",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8"
+  },
+  {
+    "num": "71",
+    "name": "TVRI Jawa Timur",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8"
+  },
+  {
+    "num": "72",
+    "name": "TVRI Kalimantan Barat",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8"
+  },
+  {
+    "num": "73",
+    "name": "TVRI Kalimantan Selatan",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8"
+  },
+  {
+    "num": "74",
+    "name": "TVRI Kalimantan Tengah",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalteng/hls/Kalteng.m3u8"
+  },
+  {
+    "num": "75",
+    "name": "TVRI Kalimantan Timur",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8"
+  },
+  {
+    "num": "76",
+    "name": "TVRI Lampung",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Lampung/hls/Lampung.m3u8"
+  },
+  {
+    "num": "77",
+    "name": "TVRI Maluku",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Ambon/hls/Ambon.m3u8"
+  },
+  {
+    "num": "78",
+    "name": "TVRI North Sulawesi",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulut/hls/Sulut.m3u8"
+  },
+  {
+    "num": "79",
+    "name": "TVRI North Sumatra",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8"
+  },
+  {
+    "num": "80",
+    "name": "TVRI Nusa Tenggara Barat",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/NTB/hls/NTB.m3u8"
+  },
+  {
+    "num": "81",
+    "name": "TVRI Nusa Tenggara Timur",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/NTT/hls/NTT.m3u8"
+  },
+  {
+    "num": "82",
+    "name": "TVRI Papua",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8"
+  },
+  {
+    "num": "83",
+    "name": "TVRI Riau",
+    "sub": "TVRI Stasiun Daerah (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8"
+  },
+  {
+    "num": "84",
+    "name": "TVRI Sulawesi Barat",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulbar/hls/Sulbar.m3u8"
+  },
+  {
+    "num": "85",
+    "name": "TVRI Sulawesi Selatan",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8"
+  },
+  {
+    "num": "86",
+    "name": "TVRI Sulawesi Tengah",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulteng/hls/Sulteng.m3u8"
+  },
+  {
+    "num": "87",
+    "name": "TVRI Sulawesi Tenggara",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sultra/hls/Sultra.m3u8"
+  },
+  {
+    "num": "88",
+    "name": "TVRI Sumatera Barat",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumbar/hls/Sumbar.m3u8"
+  },
+  {
+    "num": "89",
+    "name": "TVRI Sumatera Selatan",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8"
+  },
+  {
+    "num": "90",
+    "name": "TVRI West Papua",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Pabar/hls/Pabar.m3u8"
+  },
+  {
+    "num": "91",
+    "name": "TVRI Yogyakarta",
+    "sub": "TVRI Stasiun Daerah",
+    "cat": "daerah",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8"
+  },
+  {
+    "num": "92",
+    "name": "Astro Blitar TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/abtv/abtv/playlist.m3u8"
+  },
+  {
+    "num": "93",
+    "name": "BRTV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/brtv/brtv/playlist.m3u8"
+  },
+  {
+    "num": "94",
+    "name": "Banten TV",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/bantentv/bantentv/playlist.m3u8"
+  },
+  {
+    "num": "95",
+    "name": "Banyumas TV",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/bmstv/bmstv/playlist.m3u8"
+  },
+  {
+    "num": "96",
+    "name": "Bungo TV",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/bungotv/bungotv/playlist.m3u8"
+  },
+  {
+    "num": "97",
+    "name": "Caruban TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://stream.carubantv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "98",
+    "name": "Dens Food Channel",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h221/02.m3u8"
+  },
+  {
+    "num": "99",
+    "name": "Efarina TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://live.efarinatv.com/hls/bgtaufikganteng.m3u8"
+  },
+  {
+    "num": "100",
+    "name": "Jambi TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://jambitv.globaldigitalcore.com/hls/sah5tu7Eiveepohyieyie3OoteL2anga.m3u8"
+  },
+  {
+    "num": "101",
+    "name": "Jogja TV",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://stream.jogjatv.co.id/jtvlive/stream/index.m3u8"
+  },
+  {
+    "num": "102",
+    "name": "Kilisuci TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8"
+  },
+  {
+    "num": "103",
+    "name": "Lingkar TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://lingkartv.my.id/hls/lingkartv.m3u8"
+  },
+  {
+    "num": "104",
+    "name": "RCTV",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://v10.siar.us/rctv/live/playlist.m3u8"
+  },
+  {
+    "num": "105",
+    "name": "Salira TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://live.salira.tv/p/3870/hybrid/play.m3u8"
+  },
+  {
+    "num": "106",
+    "name": "Stara TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://stream.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "107",
+    "name": "Stara TV Bandung",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://bandung.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "108",
+    "name": "Stara TV Bojonegoro",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://bojonegoro.staratv.id/hls/stream.m3u8"
+  },
+  {
+    "num": "109",
+    "name": "Stara TV Cianjur",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://cianjur.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "110",
+    "name": "Stara TV Jakarta",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://jakarta.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "111",
+    "name": "Stara TV Malang",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://malang.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "112",
+    "name": "Stara TV Parahyangan",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://parahyangan.staratv.id/hls/0/stream.m3u8"
+  },
+  {
+    "num": "113",
+    "name": "Suara Surabaya Visual Radio",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://ssfm.siar.us/ssfm/live/playlist.m3u8"
+  },
+  {
+    "num": "114",
+    "name": "TV Tabalong",
+    "sub": "TV Daerah & Lokal Indonesia (Jam Tayang Tertentu)",
+    "cat": "daerah",
+    "url": "https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8"
+  },
+  {
+    "num": "115",
+    "name": "USM TV",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://play.fsa-stream.my.id/hls/siaran.m3u8"
+  },
+  {
+    "num": "116",
+    "name": "YOY International",
+    "sub": "TV Daerah & Lokal Indonesia",
+    "cat": "daerah",
+    "url": "https://gist.githubusercontent.com/iptvonlinetv/8a6b2f12e5e968537378f1245cea02c9/raw/78bf84476f8e24cc8ea9d5ac24855078c61b18db/udp305.575.530:3030.m3u8"
+  },
+  {
+    "name": "Bandung TV",
+    "sub": "TV Daerah Jawa Barat",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/156.m3u8",
+    "num": "117"
+  },
+  {
+    "name": "UGTV",
+    "sub": "TV Edukasi Universitas Gunadarma",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/84.m3u8",
+    "num": "118"
+  },
+  {
+    "name": "Channel Jowo",
+    "sub": "Hiburan & Budaya Jawa",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/5490.m3u8",
+    "num": "119"
+  },
+  {
+    "name": "SMTV",
+    "sub": "TV Daerah Sumedang",
+    "cat": "daerah",
+    "url": "https://e.siar.us/live/smtv.m3u8",
+    "num": "120"
+  },
+  {
+    "name": "Stara TV Banyumas",
+    "sub": "TV Daerah Jawa Tengah",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/5471.m3u8",
+    "num": "121"
+  },
+  {
+    "name": "DENS Show Bizz",
+    "sub": "Hiburan & Musik",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/5481.m3u8",
+    "num": "122"
+  },
+  {
+    "name": "Cooking TV",
+    "sub": "Kuliner & Masakan",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/5477.m3u8",
+    "num": "123"
+  },
+  {
+    "name": "Knowledge+",
+    "sub": "Edukasi & Pengetahuan",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/5485.m3u8",
+    "num": "124"
+  },
+  {
+    "name": "Music TV",
+    "sub": "Saluran Musik",
+    "cat": "daerah",
+    "url": "https://astatv.karaa.web.id/api/s/724.m3u8",
+    "num": "125"
+  }
+];
+
+    const CATEGORIES = [
+      { id: "all", label: "⭐ Semua" },
+      { id: "haramain", label: "🕋 Mekah & Madinah" },
+      { id: "nasional", label: "📺 Nasional" },
+      { id: "bola", label: "⚽ Liga Eropa & Bola" },
+      { id: "malaysia", label: "🇲🇾 TV Malaysia" },
+      { id: "religi", label: "🤲 Religi" },
+      { id: "daerah", label: "🗺️ Daerah" },
+      { id: "fav", label: "❤️ Favorit" }
+    ];
+
+    // State Aplikasi
+    let state = {
+      currentNum: "01",
+      category: "all",
+      search: "",
+      favorites: ["01", "02", "04"],
+      textScale: 2,
+      lightMode: false,
+      volume: 1.0,
+      muted: false,
+      usingFallback: false
+    };
+
+    // Muat state tersimpan dengan aman
+    try {
+      const saved = JSON.parse(localStorage.getItem("tv_keluarga_state") || "{}");
+      if (Array.isArray(saved.favorites)) state.favorites = saved.favorites;
+      if (typeof saved.textScale === "number") state.textScale = saved.textScale;
+      if (typeof saved.lightMode === "boolean") state.lightMode = saved.lightMode;
+      if (typeof saved.currentNum === "string" && CHANNELS.some(c => c.num === saved.currentNum)) {
+        state.currentNum = saved.currentNum;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("tv_keluarga_state", JSON.stringify({
+          favorites: state.favorites,
+          textScale: state.textScale,
+          lightMode: state.lightMode,
+          currentNum: state.currentNum
+        }));
+      } catch (e) {}
+    }
+
+    // Referensi DOM
+    const video = document.getElementById("tv-video");
+    const tvYoutube = document.getElementById("tv-youtube");
+    const ytDirectOverlay = document.getElementById("yt-direct-overlay");
+    const btnYtOpen = document.getElementById("btn-yt-open");
+    const btnYtTryHls = document.getElementById("btn-yt-try-hls");
+    const btnHeaderYt = document.getElementById("btn-header-yt");
+    const btnErrorYt = document.getElementById("btn-error-yt");
+    const nowNum = document.getElementById("now-num");
+    const nowTitle = document.getElementById("now-title");
+    const nowSub = document.getElementById("now-sub");
+    const statusBadge = document.getElementById("status-badge");
+    const unmuteOverlay = document.getElementById("unmute-overlay");
+    const errorOverlay = document.getElementById("error-overlay");
+    const errorDesc = document.getElementById("error-desc");
+    const channelListEl = document.getElementById("channel-list");
+    const categoryTabsEl = document.getElementById("category-tabs");
+    const channelCountEl = document.getElementById("channel-count");
+    const searchInput = document.getElementById("search-input");
+    const btnClearSearch = document.getElementById("btn-clear-search");
+
+    let hlsInstance = null;
+
+    function setStatus(type, text) {
+      statusBadge.textContent = text;
+      statusBadge.className = "px-3.5 py-1.5 rounded-full text-sm font-bold border shrink-0 ";
+      if (type === "live") {
+        statusBadge.className += "bg-emerald-500/20 text-emerald-400 border-emerald-500/40";
+      } else if (type === "error") {
+        statusBadge.className += "bg-red-500/20 text-red-400 border-red-500/40";
+      } else {
+        statusBadge.className += "bg-amber-500/20 text-amber-400 border-amber-500/40";
+      }
+    }
+
+    function getFilteredChannels() {
+      return CHANNELS.filter(c => {
+        if (state.category === "fav" && !state.favorites.includes(c.num)) return false;
+        if (state.category !== "all" && state.category !== "fav" && c.cat !== state.category) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          return c.name.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q) || c.num.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function playChannel(num, useFallback = false) {
+      const ch = CHANNELS.find(c => c.num === num) || CHANNELS[0];
+      state.currentNum = ch.num;
+      state.usingFallback = useFallback;
+      saveState();
+
+      nowNum.textContent = ch.num;
+      nowTitle.textContent = ch.name;
+      nowSub.textContent = ch.sub;
+      document.getElementById("fs-now-num").textContent = ch.num;
+      document.getElementById("fs-now-name").textContent = ch.name;
+      errorOverlay.classList.add("hidden");
+      setStatus("loading", "● Menghubungkan...");
+
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      if (ch.youtubeWatchUrl) {
+        btnHeaderYt.href = ch.youtubeWatchUrl;
+        btnHeaderYt.classList.remove("hidden");
+        btnErrorYt.href = ch.youtubeWatchUrl;
+        btnErrorYt.classList.remove("hidden");
+      } else {
+        btnHeaderYt.classList.add("hidden");
+        btnErrorYt.classList.add("hidden");
+      }
+
+      ytDirectOverlay.classList.add("hidden");
+      video.classList.remove("hidden");
+
+      if (ch.youtubeId && !useFallback) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.classList.add("hidden");
+        unmuteOverlay.classList.add("hidden");
+        tvYoutube.classList.remove("hidden");
+        const muteParam = state.muted ? 1 : 0;
+        tvYoutube.src = `https://www.youtube.com/embed/${ch.youtubeId}?autoplay=1&mute=${muteParam}&playsinline=1&rel=0`;
+        setStatus("live", "● YouTube Live");
+        updateFavoriteButton();
+        renderChannels();
+        return;
+      }
+
+      tvYoutube.src = "about:blank";
+      tvYoutube.classList.add("hidden");
+
+      const streamUrl = (useFallback && ch.fallbackUrl) ? ch.fallbackUrl : ch.url;
+
+      if (window.Hls && Hls.isSupported()) {
+        hlsInstance = new Hls({
+          enableWorker: true,
+          lowLatencyMode: false,
+          manifestLoadingTimeOut: 12000,
+          manifestLoadingMaxRetry: 2,
+          levelLoadingTimeOut: 12000,
+          fragLoadingTimeOut: 15000
+        });
+        hlsInstance.loadSource(streamUrl);
+        hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          attemptPlay();
+        });
+        hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal) {
+            if (!useFallback && ch.fallbackUrl) {
+              playChannel(ch.num, true);
+            } else {
+              showStreamError(ch);
+            }
+          }
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = streamUrl;
+        attemptPlay();
+      } else {
+        showStreamError(ch, "Perangkat atau peramban ini belum mendukung pemutar siaran langsung.");
+      }
+
+      updateFavoriteButton();
+      renderChannels();
+    }
+
+    let soundUnlocked = false;
+    function unlockSoundOnce() {
+      if (soundUnlocked) return;
+      soundUnlocked = true;
+      state.muted = false;
+      state.volume = 1.0;
+      video.muted = false;
+      video.volume = 1.0;
+      if (!video.classList.contains("hidden")) {
+        video.play().catch(() => {});
+      }
+      unmuteOverlay.classList.add("hidden");
+      updateMuteUI();
+    }
+    document.addEventListener("pointerdown", unlockSoundOnce, { once: true });
+    document.addEventListener("keydown", unlockSoundOnce, { once: true });
+
+    function attemptPlay() {
+      video.volume = state.volume;
+      video.muted = state.muted;
+      const p = video.play();
+      if (p !== undefined) {
+        p.then(() => {
+          setStatus("live", video.muted ? "● Siaran Aktif (Bisu)" : "● Siaran Aktif");
+          unmuteOverlay.classList.add("hidden");
+          updateMuteUI();
+          updatePlayPauseUI();
+        }).catch(() => {
+          // Jika browser memblokir autoplay bersuara saat awal buka, mulai muted sementara lalu nyalakan suara di ketukan pertama
+          video.muted = true;
+          video.play().then(() => {
+            setStatus("live", "● Ketuk Layar untuk Suara");
+            unmuteOverlay.classList.remove("hidden");
+            updatePlayPauseUI();
+          }).catch(() => {
+            setStatus("loading", "● Ketuk untuk Putar");
+            unmuteOverlay.classList.remove("hidden");
+          });
+        });
+      }
+    }
+
+    function showStreamError(ch, customMsg) {
+      setStatus("error", "● Sedang Offline");
+      errorDesc.textContent = customMsg || `Saluran "${ch.name}" sedang tidak mengudara atau jaringan melambat. Silakan tekan Coba Lagi atau pilih saluran lain.`;
+      errorOverlay.classList.remove("hidden");
+    }
+
+    function stepChannel(delta) {
+      const list = getFilteredChannels();
+      const pool = list.length > 0 ? list : CHANNELS;
+      const idx = pool.findIndex(c => c.num === state.currentNum);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
+      playChannel(pool[nextIdx].num);
+    }
+
+    function toggleFavorite(num) {
+      const idx = state.favorites.indexOf(num);
+      if (idx === -1) {
+        state.favorites.push(num);
+      } else {
+        state.favorites.splice(idx, 1);
+      }
+      saveState();
+      updateFavoriteButton();
+      renderCategories();
+      renderChannels();
+    }
+
+    function updateFavoriteButton() {
+      const isFav = state.favorites.includes(state.currentNum);
+      document.getElementById("icon-fav-current").textContent = isFav ? "❤️" : "🤍";
+    }
+
+    function updatePlayPauseUI() {
+      const paused = video.paused;
+      document.getElementById("icon-playpause").textContent = paused ? "▶" : "⏸";
+      document.getElementById("label-playpause").textContent = paused ? "Putar" : "Jeda";
+    }
+
+    function updateMuteUI() {
+      const isMuted = video.muted || video.volume === 0;
+      document.getElementById("icon-mute").textContent = isMuted ? "🔇" : "🔊";
+      document.getElementById("label-mute").textContent = isMuted ? "Bisu" : "Suara";
+      document.getElementById("label-vol").textContent = Math.round(video.volume * 100) + "%";
+    }
+
+    function applyThemeAndText() {
+      document.body.classList.toggle("light-mode", state.lightMode);
+      document.getElementById("icon-theme").textContent = state.lightMode ? "🌙" : "☀️";
+      document.getElementById("label-theme").textContent = state.lightMode ? "Mode Gelap" : "Mode Terang";
+
+      document.body.classList.remove("text-scale-1", "text-scale-2", "text-scale-3");
+      document.body.classList.add(`text-scale-${state.textScale}`);
+      const scaleLabels = { 1: "Teks: Normal", 2: "Teks: Besar", 3: "Teks: Sangat Besar" };
+      document.getElementById("label-text-size").textContent = scaleLabels[state.textScale];
+    }
+
+    function renderCategories() {
+      categoryTabsEl.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id;
+        let count = 0;
+        if (cat.id === "all") count = CHANNELS.length;
+        else if (cat.id === "fav") count = state.favorites.length;
+        else count = CHANNELS.filter(c => c.cat === cat.id).length;
+
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="px-3.5 py-2.5 rounded-xl font-bold text-sm sm:text-base border-2 transition cursor-pointer ${
+              active
+                ? "bg-amber-500 text-slate-950 border-amber-400 shadow"
+                : "card-surface hover:border-amber-500"
+            }"
+          >
+            ${cat.label} (${count})
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderChannels() {
+      const list = getFilteredChannels();
+      channelCountEl.textContent = `Menampilkan ${list.length} saluran`;
+
+      if (list.length === 0) {
+        channelListEl.innerHTML = `
+          <div class="card-surface rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-2">📺</div>
+            <p class="font-bold text-lg">Tidak ada saluran ditemukan</p>
+            <p class="text-sm opacity-80 mt-1">Coba kata kunci lain atau pilih tab "Semua".</p>
+          </div>
+        `;
+        return;
+      }
+
+      channelListEl.innerHTML = list.map(ch => {
+        const isActive = ch.num === state.currentNum;
+        const isFav = state.favorites.includes(ch.num);
+        const badgeIcon = ch.cat === "haramain" ? "🕋" : ch.cat === "bola" ? "⚽" : ch.cat === "malaysia" ? "🇲🇾" : ch.cat === "religi" ? "🤲" : ch.cat === "nasional" ? "📺" : "🗺️";
+        return `
+          <div
+            data-num="${ch.num}"
+            class="channel-item card-surface rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer transition ${isActive ? "channel-active" : ""}"
+          >
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="px-2.5 py-1.5 rounded-xl font-extrabold text-base shrink-0 ${
+                isActive ? "bg-amber-500 text-slate-950" : "bg-slate-700 text-white"
+              }">
+                ${ch.num}
+              </span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-base sm:text-lg truncate flex items-center gap-1.5">
+                  <span>${badgeIcon}</span>
+                  <span class="truncate">${ch.name}</span>
+                </div>
+                <div class="text-xs sm:text-sm opacity-75 truncate">${ch.sub}</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-fav="${ch.num}"
+              aria-label="Simpan ${ch.name} ke favorit"
+              class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 hover:bg-slate-600/40 cursor-pointer"
+            >
+              ${isFav ? "❤️" : "🤍"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Event Listeners
+    categoryTabsEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderChannels();
+    });
+
+    channelListEl.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFavorite(favBtn.dataset.fav);
+        return;
+      }
+      const item = e.target.closest("[data-num]");
+      if (item) {
+        playChannel(item.dataset.num);
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      btnClearSearch.classList.toggle("hidden", !state.search);
+      renderChannels();
+    });
+
+    btnClearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      btnClearSearch.classList.add("hidden");
+      renderChannels();
+    });
+
+    document.getElementById("quick-mekah").addEventListener("click", () => playChannel("01"));
+    document.getElementById("quick-madinah").addEventListener("click", () => playChannel("02"));
+    document.getElementById("btn-prev").addEventListener("click", () => stepChannel(-1));
+    document.getElementById("btn-next").addEventListener("click", () => stepChannel(1));
+    document.getElementById("btn-error-next").addEventListener("click", () => stepChannel(1));
+    document.getElementById("btn-retry").addEventListener("click", () => playChannel(state.currentNum, false));
+    btnYtTryHls.addEventListener("click", () => playChannel(state.currentNum, true));
+    document.getElementById("btn-fav-current").addEventListener("click", () => toggleFavorite(state.currentNum));
+
+    document.getElementById("btn-playpause").addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      updatePlayPauseUI();
+    });
+
+    function unmuteAndPlay() {
+      video.muted = false;
+      state.muted = false;
+      if (video.volume === 0) {
+        video.volume = 0.8;
+        state.volume = 0.8;
+      }
+      video.play().catch(() => {});
+      unmuteOverlay.classList.add("hidden");
+      setStatus("live", "● Siaran Aktif");
+      updateMuteUI();
+    }
+
+    document.getElementById("btn-unmute-overlay").addEventListener("click", unmuteAndPlay);
+
+    document.getElementById("btn-mute").addEventListener("click", () => {
+      video.muted = !video.muted;
+      state.muted = video.muted;
+      if (!video.muted) unmuteOverlay.classList.add("hidden");
+      updateMuteUI();
+    });
+
+    document.getElementById("btn-vol-down").addEventListener("click", () => {
+      video.volume = Math.max(0, Math.round((video.volume - 0.15) * 100) / 100);
+      state.volume = video.volume;
+      if (video.volume === 0) video.muted = true;
+      updateMuteUI();
+    });
+
+    document.getElementById("btn-vol-up").addEventListener("click", () => {
+      video.muted = false;
+      state.muted = false;
+      video.volume = Math.min(1, Math.round((video.volume + 0.15) * 100) / 100);
+      state.volume = video.volume;
+      unmuteOverlay.classList.add("hidden");
+      updateMuteUI();
+    });
+
+    let isViewportFullscreen = false;
+    const playerContainer = document.getElementById("player-container");
+    const fsToolbar = document.getElementById("fs-toolbar");
+    const btnFsCorner = document.getElementById("btn-fs-corner");
+
+    function setViewportFullscreen(active) {
+      isViewportFullscreen = active;
+      if (active) {
+        playerContainer.classList.remove("relative", "aspect-video", "rounded-2xl", "border-4", "border-slate-700");
+        playerContainer.classList.add("fixed", "inset-0", "z-50", "w-screen", "h-screen", "rounded-none", "border-0");
+        playerContainer.style.width = "100vw";
+        playerContainer.style.height = "100vh";
+        fsToolbar.classList.remove("hidden");
+        btnFsCorner.classList.add("hidden");
+        document.body.style.overflow = "hidden";
+      } else {
+        playerContainer.classList.remove("fixed", "inset-0", "z-50", "w-screen", "h-screen", "rounded-none", "border-0");
+        playerContainer.classList.add("relative", "aspect-video", "rounded-2xl", "border-4", "border-slate-700");
+        playerContainer.style.width = "";
+        playerContainer.style.height = "";
+        fsToolbar.classList.add("hidden");
+        btnFsCorner.classList.remove("hidden");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function enterFullscreen() {
+      if (document.fullscreenElement || isViewportFullscreen) {
+        exitFullscreen();
+        return;
+      }
+      setViewportFullscreen(true);
+      if (playerContainer.requestFullscreen) {
+        playerContainer.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function exitFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      setViewportFullscreen(false);
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && isViewportFullscreen) {
+        setViewportFullscreen(false);
+      }
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", enterFullscreen);
+    btnFsCorner.addEventListener("click", enterFullscreen);
+    document.getElementById("btn-exit-fs").addEventListener("click", exitFullscreen);
+    document.getElementById("btn-fs-prev").addEventListener("click", () => stepChannel(-1));
+    document.getElementById("btn-fs-next").addEventListener("click", () => stepChannel(1));
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.lightMode = !state.lightMode;
+      saveState();
+      applyThemeAndText();
+    });
+
+    document.getElementById("btn-text-size").addEventListener("click", () => {
+      state.textScale = state.textScale >= 3 ? 1 : state.textScale + 1;
+      saveState();
+      applyThemeAndText();
+    });
+
+    video.addEventListener("play", () => {
+      setStatus("live", video.muted ? "● Siaran Aktif (Tanpa Suara)" : "● Siaran Aktif");
+      updatePlayPauseUI();
+    });
+    video.addEventListener("pause", updatePlayPauseUI);
+    video.addEventListener("volumechange", updateMuteUI);
+
+    // Navigasi Remote / Keyboard
+    document.addEventListener("keydown", e => {
+      if (document.activeElement === searchInput) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        stepChannel(1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        stepChannel(-1);
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        if (document.fullscreenElement || isViewportFullscreen) {
+          exitFullscreen();
+        } else {
+          enterFullscreen();
+        }
+      } else if (e.key.toLowerCase() === "m") {
+        document.getElementById("btn-mute").click();
+      } else if (e.key === "Escape" && isViewportFullscreen) {
+        exitFullscreen();
+      }
+    });
+
+    // Jam & Tanggal Lokal
+    function updateClock() {
+      const now = new Date();
+      const opts = { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" };
+      document.getElementById("live-clock").textContent = now.toLocaleDateString("id-ID", opts);
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+
+    // === Widget Waktu Sholat & Penanggalan Islam (Kemenag RI: Subuh 20°, Isya 18°) ===
+    const prayerCityEl = document.getElementById("prayer-city");
+    const hijriDateEl = document.getElementById("hijri-date");
+    const nextPrayerPill = document.getElementById("next-prayer-pill");
+    let currentTimings = null;
+
+    const CITY_COORDS = {
+      "Sambas":      { lat: 1.3625,  lng: 109.3042, tz: 7 },
+      "Pontianak":   { lat: -0.0263, lng: 109.3425, tz: 7 },
+      "Jakarta":     { lat: -6.2088, lng: 106.8456, tz: 7 },
+      "Bandung":     { lat: -6.9175, lng: 107.6191, tz: 7 },
+      "Surabaya":    { lat: -7.2575, lng: 112.7521, tz: 7 },
+      "Yogyakarta":  { lat: -7.7956, lng: 110.3695, tz: 7 },
+      "Semarang":    { lat: -6.9667, lng: 110.4167, tz: 7 },
+      "Medan":       { lat: 3.5952,  lng: 98.6722,  tz: 7 },
+      "Palembang":   { lat: -2.9761, lng: 104.7754, tz: 7 },
+      "Makassar":    { lat: -5.1477, lng: 119.4327, tz: 8 },
+      "Balikpapan":  { lat: -1.2379, lng: 116.8529, tz: 8 },
+      "Banda Aceh":  { lat: 5.5483,  lng: 95.3238,  tz: 7 }
+    };
+
+    const PRAYER_LIST = [
+      { key: "Fajr", label: "Subuh" },
+      { key: "Dhuhr", label: "Dzuhur" },
+      { key: "Asr", label: "Ashar" },
+      { key: "Maghrib", label: "Maghrib" },
+      { key: "Isha", label: "Isya" }
+    ];
+
+    try {
+      const savedCity = localStorage.getItem("tv_keluarga_city");
+      if (savedCity && CITY_COORDS[savedCity]) prayerCityEl.value = savedCity;
+    } catch (e) {}
+
+    function formatHijriDate() {
+      try {
+        const fmt = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        return fmt.format(new Date());
+      } catch (e) {
+        return "Kalender Hijriah";
+      }
+    }
+
+    function computeKemenagTimes(date, lat, lng, tz) {
+      const d2r = Math.PI / 180;
+      const r2d = 180 / Math.PI;
+      const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+      let yy = y, mm = m;
+      if (mm <= 2) { yy -= 1; mm += 12; }
+      const A = Math.floor(yy / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const jd = Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) + d + B - 1524.5;
+      const D = jd - 2451545.0;
+      const g = (357.529 + 0.98560028 * D) % 360;
+      const q = (280.459 + 0.98564736 * D) % 360;
+      const L = (q + 1.915 * Math.sin(g * d2r) + 0.020 * Math.sin(2 * g * d2r)) % 360;
+      const e = 23.439 - 0.00000036 * D;
+      const RA = Math.atan2(Math.cos(e * d2r) * Math.sin(L * d2r), Math.cos(L * d2r)) * r2d / 15;
+      const eqT = q / 15 - ((RA + 24) % 24);
+      const decl = Math.asin(Math.sin(e * d2r) * Math.sin(L * d2r)) * r2d;
+      const noon = 12 + tz - lng / 15 - eqT;
+
+      function sunAngleTime(angle) {
+        const num = -Math.sin(angle * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r);
+        const den = Math.cos(lat * d2r) * Math.cos(decl * d2r);
+        const cosH = Math.max(-1, Math.min(1, num / den));
+        return Math.acos(cosH) * r2d / 15;
+      }
+
+      function asrTime() {
+        const targetAngle = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
+        return noon + sunAngleTime(targetAngle);
+      }
+
+      const fajr = noon - sunAngleTime(20) + 2 / 60;
+      const imsak = fajr - 10 / 60;
+      const dhuhr = noon + 2 / 60;
+      const asr = asrTime() + 2 / 60;
+      const maghrib = noon + sunAngleTime(0.833) + 2 / 60;
+      const isha = noon + sunAngleTime(18) + 2 / 60;
+
+      function fmt(hrs) {
+        const h24 = ((hrs % 24) + 24) % 24;
+        const hh = Math.floor(h24);
+        const mm = Math.round((h24 - hh) * 60);
+        const fH = mm === 60 ? (hh + 1) % 24 : hh;
+        const fM = mm === 60 ? 0 : mm;
+        return String(fH).padStart(2, "0") + ":" + String(fM).padStart(2, "0");
+      }
+
+      return {
+        Imsak: fmt(imsak),
+        Fajr: fmt(fajr),
+        Dhuhr: fmt(dhuhr),
+        Asr: fmt(asr),
+        Maghrib: fmt(maghrib),
+        Isha: fmt(isha)
+      };
+    }
+
+    function updateNextPrayerHighlight() {
+      if (!currentTimings) return;
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      let nextP = null;
+      let minDiff = Infinity;
+
+      document.querySelectorAll("[data-prayer]").forEach(el => {
+        el.classList.remove("border-amber-400", "bg-amber-500/20");
+      });
+
+      for (const p of PRAYER_LIST) {
+        const raw = (currentTimings[p.key] || "").split(" ")[0];
+        const parts = raw.split(":");
+        if (parts.length !== 2) continue;
+        const pMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        const diff = pMins - nowMins;
+        if (diff > 0 && diff < minDiff) {
+          minDiff = diff;
+          nextP = { ...p, time: raw, diff };
+        }
+      }
+
+      if (!nextP) {
+        const fajrRaw = (currentTimings.Fajr || "04:30").split(" ")[0];
+        const parts = fajrRaw.split(":");
+        const fMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        const diff = (24 * 60 - nowMins) + fMins;
+        nextP = { key: "Fajr", label: "Subuh", time: fajrRaw, diff };
+      }
+
+      const activeCard = document.querySelector(`[data-prayer="${nextP.key}"]`);
+      if (activeCard) {
+        activeCard.classList.add("border-amber-400", "bg-amber-500/20");
+      }
+
+      const hrs = Math.floor(nextP.diff / 60);
+      const mins = nextP.diff % 60;
+      const countdown = hrs > 0 ? `${hrs} jam ${mins} mnt lagi` : `${mins} menit lagi`;
+      nextPrayerPill.textContent = `⏳ Berikutnya: ${nextP.label} ${nextP.time} (${countdown})`;
+    }
+
+    function loadPrayerTimes(city) {
+      hijriDateEl.textContent = formatHijriDate();
+      const coords = CITY_COORDS[city] || CITY_COORDS["Sambas"];
+      currentTimings = computeKemenagTimes(new Date(), coords.lat, coords.lng, coords.tz);
+      ["Imsak", "Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(k => {
+        const el = document.getElementById(`pt-${k}`);
+        if (el && currentTimings[k]) {
+          el.textContent = currentTimings[k];
+        }
+      });
+      updateNextPrayerHighlight();
+    }
+
+    prayerCityEl.addEventListener("change", () => {
+      const city = prayerCityEl.value;
+      try { localStorage.setItem("tv_keluarga_city", city); } catch (e) {}
+      loadPrayerTimes(city);
+    });
+
+    loadPrayerTimes(prayerCityEl.value);
+    setInterval(updateNextPrayerHighlight, 30000);
+
+    // Inisialisasi Awal
+    applyThemeAndText();
+    renderCategories();
+    renderChannels();
+    updateMuteUI();
+    playChannel(state.currentNum);
+  </script>
 </body>
 </html>
